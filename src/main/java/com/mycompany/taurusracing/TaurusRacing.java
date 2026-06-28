@@ -1,5 +1,9 @@
 package com.mycompany.taurusracing;
 
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
@@ -16,7 +20,11 @@ public class TaurusRacing {
         javax.swing.SwingUtilities.invokeLater(new Runnable(){
             @Override
             public void run() {
-                new TaurusRacingUI().setVisible(true);
+                try {
+                    new TaurusRacingUI().setVisible(true);
+                } catch (SQLException ex) {
+                    Logger.getLogger(TaurusRacing.class.getName()).log(Level.SEVERE, null, ex);
+                }
             }
         });
     }
